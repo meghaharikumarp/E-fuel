@@ -1,0 +1,324 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fuel Jet - User Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontawesome/6.0.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      font-family: 'Prompt', sans-serif;
+      background-size: cover;
+      background-color: #ffffff;
+      color: #333;
+    }
+    .navbar {
+      background-color: rgb(99, 28, 0);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .logo span {
+      color: #ff9800;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+    }
+    .nav-links a:hover {
+      color: #ff9800;
+    }
+    .nav-links a i {
+      margin-right: 8px;
+      color: #ff9800;
+    }
+    .content {
+      margin-top: 80px;
+      padding: 40px;
+      background: none;
+      min-height: calc(100vh - 80px);
+      box-sizing: border-box;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .content::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1695561324569-5e47c76dc0a3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center center / cover no-repeat;
+      opacity: 1.0;
+      z-index: 0;
+    }
+    .content > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px 0;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 1.2s;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: #d1d0d0;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #d1d0d0;
+      margin-bottom: 30px;
+    }
+    .cta-button {
+      display: inline-block;
+      background-color: #6b0000;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    .cta-button:hover {
+      background-color: #b81c00;
+    }
+    #help-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #6b0000;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      transition: background-color 0.3s;
+    }
+    #help-btn:hover {
+      background-color: #b81c00;
+    }
+    #help-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 1001;
+      overflow: auto;
+    }
+    .help-modal-content {
+      background-color: #ffffff;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    #close-help {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #close-help:hover,
+    #close-help:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .order-update-card {
+      position: relative;
+      margin: 0 auto 30px auto;
+      max-width: 600px;
+      background: #fffbe6;
+      border: 2px solid #b81c00;
+      color: #b81c00;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      padding: 18px 24px 18px 24px;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+      animation: fadeInUp 1s;
+    }
+    .order-update-status {
+      font-size: 16px;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .order-update-status.pending {
+      color: #b81c00;
+    }
+    .order-update-status.approved {
+      color: #27ae60;
+    }
+    .pay-now-btn {
+      background: #27ae60;
+      color: #fff;
+      font-size: 18px;
+      padding: 8px 24px;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-left: 10px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .pay-now-btn:hover {
+      background: #219150;
+    }
+    .order-update-details {
+      font-size: 16px;
+      font-weight: normal;
+      margin-top: 8px;
+    }
+    .details-link {
+      margin-left: 18px;
+      color: #b81c00;
+      font-size: 18px;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .close-update {
+      position: absolute;
+      top: 8px;
+      right: 18px;
+      font-size: 24px;
+      color: #e74c3c;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  {% if not user.is_authenticated %}
+  <div style="background:#b81c00; color:#fff; font-size:20px; font-weight:bold; text-align:center; padding:18px; border-radius:0 0 12px 12px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    You are currently logged out. <a href="{% url 'login' %}" style="color:#ff9800; text-decoration:underline; font-weight:600;">Login</a> to place an order or view your dashboard.
+  </div>
+  {% endif %}
+
+  <div class="navbar">
+    <div class="logo">FUEL JET</div>
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+  </div>
+  <div id="help-btn" title="How to Order Fuel">
+    <i class="fas fa-question-circle"></i>
+    <span class="help-label">Help</span>
+  </div>
+  <div class="content">
+    <div class="hero">
+      {% if user.is_authenticated and order and order_status != 'paid' %}
+      <div class="order-update-card">
+        {% if order_status == 'pending' %}
+          <span class="order-update-status pending">Your order is <b>pending approval</b>.</span>
+        {% elif order_status == 'approved' %}
+          <span class="order-update-status approved">Order approved! <a href="{% url 'payment_page' order.id %}" class="pay-now-btn">Pay Now</a></span>
+        {% endif %}
+        <div class="order-update-details">
+          Order Status: <b>{{ order_status|title }}</b>
+          <a href="{% url 'order_pending' %}" class="details-link">View Details</a>
+        </div>
+        <span class="close-update" onclick="this.parentElement.style.display='none';">&times;</span>
+      </div>
+      {% endif %}
+      <h1>Revolutionising Fuel Delivery with Every Click</h1>
+      <p>Redefining the Power Behind Smart & Simple Energy Distribution</p>
+      <a href="{% url 'order' %}" class="cta-button">Fuel Up Now</a>
+    </div>
+  </div>
+  <div id="help-modal">
+    <div class="help-modal-content">
+      <span id="close-help">&times;</span>
+      <h2>How to Order Fuel</h2>
+      <ol>
+        <li>Click the <b>Fuel Up Now</b> button to start your order.</li>
+        <li>Enter your <b>delivery address</b> and <b>contact details</b>.</li>
+        <li>
+          <b>Set your location (Latitude & Longitude):</b>
+          <ul>
+            <li>Use your phone's GPS or <a href="https://www.google.com/maps" target="_blank">Google Maps</a>.</li>
+            <li>Right-click your location and select <b>"What's here?"</b></li>
+            <li>Copy the latitude and longitude shown and paste them into the order form.</li>
+          </ul>
+        </li>
+        <li>Choose the <b>amount of fuel</b> you need.</li>
+        <li>Review and submit your order.</li>
+        <li>Track your delivery status on your dashboard.</li>
+      </ol>
+    </div>
+  </div>
+  <script>
+    document.getElementById('help-btn').onclick = function() {
+      document.getElementById('help-modal').style.display = 'block';
+    };
+    document.getElementById('close-help').onclick = function() {
+      document.getElementById('help-modal').style.display = 'none';
+    };
+    window.onclick = function(event) {
+      if (event.target == document.getElementById('help-modal')) {
+        document.getElementById('help-modal').style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

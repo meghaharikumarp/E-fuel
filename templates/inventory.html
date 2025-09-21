@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            background: linear-gradient(120deg, #f8fafc 0%, #e0e7ff 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(60,60,120,0.10);
+            padding: 40px 32px 32px 32px;
+        }
+        h1 {
+            color: #4b1e00;
+            margin-bottom: 18px;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+        }
+        .card {
+            background: #fff7f0;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(99,28,0,0.07);
+            border: 1.5px solid #692f00;
+            padding: 24px 24px 16px 24px;
+            margin-bottom: 24px;
+        }
+        .card-title {
+            color: #7c3f00;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        form {
+            margin-bottom: 0;
+        }
+        label {
+            font-weight: 600;
+            color: #661c00;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 90%;
+            padding: 8px 10px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #c7a17a;
+            border-radius: 6px;
+            font-size: 1em;
+            background: #f9f6f2;
+        }
+        button {
+            background: linear-gradient(90deg, #9c3e00 0%, #661c00 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 18px;
+            box-shadow: 0 2px 6px rgba(99,28,0,0.10);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #b85c1c 0%, #7c3f00 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .delete-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 12px;
+            font-size: 0.95em;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.2s;
+        }
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+        .pump-list {
+            margin: 0 0 24px 0;
+            padding: 0;
+            list-style: none;
+        }
+        .pump-list li {
+            background: #f7f3ee;
+            margin-bottom: 10px;
+            padding: 12px 18px;
+            border-radius: 7px;
+            color: #4b1e00;
+            font-size: 1.08em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .icon {
+            color: #ff9800;
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(99,28,0,0.07);
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+        }
+        th {
+            background: #ffe5d0;
+            color: #7c3f00;
+            font-size: 1.1em;
+        }
+        tr:nth-child(even) {
+            background: #f7f3ee;
+        }
+        tr:hover {
+            background:rgb(187, 164, 122);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 12px; }
+            h1 { font-size: 1.3em; }
+            table, thead, tbody, th, td, tr { display: block; }
+            th, td { padding: 8px 4px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="{% url 'admin_dashboard' %}" 
+   style="position: absolute; top: 24px; right: 32px; font-size: 1.5em; color: #7c3f00; text-decoration: none;">
+    <i class="fas fa-home"></i>
+</a>
+    <h1><i class="fas fa-warehouse"></i> Inventory Management</h1>
+
+    <!-- Add Petrol Pump -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-gas-pump"></i> Add Petrol Pump</div>
+        <form method="post">
+            {% csrf_token %}
+            <label for="pump_name">Petrol Pump Name</label><br>
+            <input type="text" name="pump_name" id="pump_name" placeholder="Enter petrol pump name" required>
+            <button type="submit" name="add_pump"><i class="fas fa-plus"></i> Add Pump</button>
+        </form>
+    </div>
+
+    <!-- List of Petrol Pumps with Delete Option -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-gas-pump"></i> Current Petrol Pumps</div>
+        <ul class="pump-list">
+            {% for pump in petrol_pumps %}
+                <li>
+                    <span><i class="fas fa-gas-pump icon"></i> {{ pump.name }}</span>
+                    <form method="post" action="{% url 'delete_pump' pump.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn"><i class="fas fa-trash"></i> Delete</button>
+                    </form>
+                </li>
+            {% empty %}
+                <li>No petrol pumps added yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Add/Update Fuel Inventory -->
+    <div class="card">
+        <div class="card-title"><i class="fas fa-tint"></i> Add/Update Fuel Inventory</div>
+        <form method="post">
+            {% csrf_token %}
+            <label for="pump_id">Select Petrol Pump</label><br>
+            <select name="pump_id" id="pump_id" required>
+                <option value="">-- Select Pump --</option>
+                {% for pump in petrol_pumps %}
+                    <option value="{{ pump.id }}">{{ pump.name }}</option>
+                {% endfor %}
+            </select>
+            <label for="fuel_type">Fuel Type</label><br>
+            <input type="text" name="fuel_type" id="fuel_type" placeholder="e.g. Petrol, Diesel" required>
+            <label for="quantity">Quantity (L)</label><br>
+            <input type="number" name="quantity" id="quantity" placeholder="Quantity in litres" min="0" required>
+            <button type="submit" name="update_fuel"><i class="fas fa-sync-alt"></i> Add/Update</button>
+        </form>
+    </div>
+<h3 style="margin-top:40px;"><i class="fas fa-list"></i> Petrol Pump & Fuel Summary</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Petrol Pump</th>
+            <th>Petrol</th>
+            <th>Diesel</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pump in petrol_pumps %}
+            <tr>
+                <td>{{ pump.name }}</td>
+                <td>
+                    {% with petrol=None %}
+                        {% for item in inventory %}
+                            {% if item.pump.id == pump.id and item.fuel_type|lower == "petrol" %}
+                                {{ item.quantity }}
+                                {% with petrol=item.quantity %}{% endwith %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if petrol is None %}0{% endif %}
+                    {% endwith %}
+                </td>
+                <td>
+                    {% with diesel=None %}
+                        {% for item in inventory %}
+                            {% if item.pump.id == pump.id and item.fuel_type|lower == "diesel" %}
+                                {{ item.quantity }}
+                                {% with diesel=item.quantity %}{% endwith %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if diesel is None %}0{% endif %}
+                    {% endwith %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3">No fuel inventory yet.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</body>
+</html>
