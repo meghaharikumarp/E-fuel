@@ -82,15 +82,27 @@ python manage.py runserver
 
 📂 Project Structure
 
-fueljet/
-│── manage.py
-│── fueljet/        # Main project settings
-│── app/            # Main application
-│── templates/
-│── static/
-│── db.sqlite3
-
----
+FuelJet/
+│
+├── AuthenticationProject/   # Main Django project (settings, urls, wsgi)
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── asgi.py / wsgi.py
+│
+├── Core/                    # Main application (business logic)
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   ├── admin.py
+│   └── forms.py
+│
+├── templates/               # HTML templates
+├── static/                  # CSS, JS, images
+│
+├── db.sqlite3               # Database (dev only)
+├── manage.py                # Django entry point
+└── README.md
 
 🔮 Future Enhancements
 
